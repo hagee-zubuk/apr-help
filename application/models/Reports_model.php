@@ -7,6 +7,31 @@ class Reports_model extends CI_Model {
 	}
 
 
+	public function fetchTxnSummary($filt='') {
+		$sql = <<<NOWISTHETIMEFORALLGOODMENTO
+SELECT txn.[guid], COALESCE(txn.[txn_no], '-') AS [txn_no]
+	, txn.[create_at] AS [date_created]
+	, txn.[due_dt] AS [date_due]
+	, txn.[fy_id] AS [fy]
+	, txn.[create_user] AS [requester]
+	, COALESCE(DATALENGTH(txn.[upload]),0) AS ulen
+FROM [transactions] AS txn			
+WHERE txn.[txn_no] > 100 
+	AND txn.[isapproved] =1
+	AND txn.[hold] = 0
+$filt
+ORDER BY txn.[txn_no]
+NOWISTHETIMEFORALLGOODMENTO;
+
+		$qry = $this->db->query($sql);
+		if ($qry->num_rows() > 0 ) {
+			return $qry->result();
+		} else {
+			return FALSE;
+		}
+	}
+
+
 	public function fetchTransactions($filt = '') {
 		$sql = <<<IHAVENOTSEASONEDTHEMEAT
 SELECT txn.[guid], COALESCE(txn.[txn_no], '-') AS [txn_no]
