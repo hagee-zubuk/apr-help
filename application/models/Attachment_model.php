@@ -9,10 +9,12 @@ class Attachment_model extends CI_Model {
 
 	public function fetchTxnSummary($filt='') {
 		$sql = <<<NOWISTHETIMEFORALLGOODMENTO
-SELECT txn.[guid], COALESCE(txn.[txn_no], '-') AS [txn_no]
+SELECT
+	txn.[guid], COALESCE(txn.[txn_no], '-') AS [txn_no]
 	, txn.[ts]
 	, txn.[create_at] AS [date_created]
 	, txn.[fy_id] AS [fy]
+	, txn.[ofn]
 	, txn.[create_user] AS [requester]
 	, COALESCE(DATALENGTH(txn.[upload]),0) AS ulen
 FROM [transactions] AS txn			
@@ -39,6 +41,7 @@ SELECT txn.[guid], COALESCE(txn.[txn_no], '-') AS [txn_no]
 	, txn.[ts]
 	, txn.[create_at] AS [date_created] 
 	, txn.[fy_id] AS [fy] 
+	, txn.[ofn]
 	, txn.[create_user] AS [requester] 
 	, txn.[upload] 
 FROM [transactions] AS txn 

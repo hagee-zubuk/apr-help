@@ -16,7 +16,7 @@ class Dbtrim extends CI_Controller {
 
 
 	public function list() {
-		$dd['rows'] = $this->Attachment_model->fetchTxnSummary(" AND [ts] < '2016-01-01' ");
+		$dd['rows'] = $this->Attachment_model->fetchTxnSummary(" AND [ts] >= '2026-01-01' AND [ts] < '2027-01-01' ");
 		$this->load->view('attach', $dd);
 	}
 

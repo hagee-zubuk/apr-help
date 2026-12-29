@@ -43,24 +43,33 @@ $morehead = isset($morehead) ? $morehead : '';
 	<p>&nbsp;</p>
 	<table class="table">
 		<thead>
-			<tr><th>d/t</th><th>Txn #</th><th>FY</th><th>Rqstr</th><th>Size</th></tr>
+			<tr><td></td><th>d/t</th><th>Txn #</th><th>FY</th><th>Rqstr</th><th>Size</th></tr>
 		</thead>
 		<tbody>
 <?php
 if ($rows === FALSE) {
 	echo '<tr><td colspan="5">(no rows)</td></tr>'. PHP_EOL;
 } else {
+	$idx = 0;
+	$tot = 0;
 	foreach($rows as $r) {
-		echo sprintf("<tr><td>%s</td><td>%d</td><td>%d</td><td>%s</td><td>%s</td>".
-					'<td><a href="%s"> <i class="fa-solid fa-circle-down"></i> </a></tr>'. PHP_EOL
+		if ($r->ulen > 1) {
+			echo sprintf("<tr><td style='font-size: 60%%;'>%d</td><td>%s</td><td>%d</td>".
+					'<td style="font-size: 80%%; font-family: consolas,fixed;">%s</td>'.
+					"<td>%s</td><td>%s</td>".
+					'<td><a href="%s" target="#"> <i class="fa-solid fa-circle-down"></i> </a></tr>'. PHP_EOL
+						, ++$idx
 						, date('m/d/y', strtotime($r->ts))
 						, $r->txn_no
-						, $r->fy
+						, $r->ofn
 						, $r->requester
 						, formatBytes($r->ulen)
 						, base_url('Dbtrim/getAttachment/' . $r->guid)
 				);
-	}	
+			$tot += $r->ulen;
+		}
+	}
+	echo '<tr><td colspan="5">&nbsp;</td><td>'. formatBytes($tot) .'</td><td>&nbsp;</td></tr>';
 }
 
 ?>			
